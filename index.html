@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Розумний планувальник завдань</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TaskFlow</h1>
+            <p class="subtitle">Розумний планувальник з прогнозуванням завантаженості</p>
+        </header>
+
+        <div class="main-grid">
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Додати завдання</h2>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="text" id="taskInput" placeholder="Назва завдання..." />
+                    </div>
+
+                    <div class="input-group">
+                        <select id="prioritySelect">
+                            <option value="low">Низький пріоритет</option>
+                            <option value="medium" selected>Середній пріоритет</option>
+                            <option value="high">Високий пріоритет</option>
+                        </select>
+                        <input type="date" id="dueDateInput" />
+                        <input type="number" id="hoursInput" placeholder="Годин" min="0.5" step="0.5" value="2" />
+                        <button class="btn btn-primary" onclick="addTask()">Додати</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 24px;">
+                    <div class="card-header">
+                        <h2 class="card-title">Мої завдання</h2>
+
+                        <span id="taskCount" class="task-badge badge-medium">0 завдань</span>
+                    </div>
+                    
+                    <div id="taskList" class="task-list">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📋</div>
+                            <p>Поки що немає завдань. Додайте своє перше завдання!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="card">
+                    <h2 class="card-title">Статистика</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalTasks">0</div>
+                            <div class="stat-label">Всього завдань</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="completedTasks">0</div>
+                            <div class="stat-label">Виконано</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalHours">0</div>
+                            <div class="stat-label">Годин заплановано</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="pendingTasks">0</div>
+                            <div class="stat-label">Активних</div>
+                        </div>
+                    </div>
+
+                    <div class="workload-meter">
+                        <div class="meter-header">
+                            <span class="meter-label">Завантаженість</span>
+                            <span class="meter-value" id="workloadPercent">0%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill low" id="workloadBar" style="width: 0%"></div>
+                        </div>
+                        <div class="meter-description" id="workloadDescription">
+                            Додайте завдання для аналізу завантаженості
+                        </div>
+                    </div>
+
+                    <div class="prediction-card">
+                        <div class="prediction-title">
+                            
+                            <span>Прогноз навантаженості</span>
+                        </div>
+                        <p class="prediction-text" id="prediction">
+                            Система аналізує ваші завдання та прогнозує оптимальне навантаження
+                        </p>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 class="chart-title">Прогноз завершення завдань</h3>
+                        <canvas id="workloadChart" style="display: none;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
